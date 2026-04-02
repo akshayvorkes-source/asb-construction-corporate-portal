@@ -8,7 +8,6 @@ import { CoreValues } from '@/components/sections/about/CoreValues';
 import { LeadershipTeam } from '@/components/sections/about/LeadershipTeam';
 import { ExperienceTimeline } from '@/components/sections/about/ExperienceTimeline';
 import { LocalExpertise } from '@/components/sections/about/LocalExpertise';
-import { ChatWidget } from '@/components/ai/ChatWidget';
 export function AboutPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -25,7 +24,6 @@ export function AboutPage() {
         <LocalExpertise />
       </main>
       <Footer />
-      <ChatWidget />
       <Toaster richColors position="bottom-right" />
     </div>
   );

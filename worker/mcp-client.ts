@@ -52,7 +52,7 @@ export class MCPManager {
             });
           }
         }
-      } catch (e) {}
+      } catch (e) { /* ignored */ }
     }
     return allTools;
   }

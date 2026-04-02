@@ -122,7 +122,7 @@ export class ChatAgent extends Agent<Env, ChatState> {
               console.error('Error writing error message:', writeError);
             }
           } finally {
-            try { writer.close(); } catch (e) {}
+            try { writer.close(); } catch (e) { /* ignored */ }
           }
         })();
         return createStreamResponse(readable);
