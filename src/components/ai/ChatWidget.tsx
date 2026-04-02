@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send, Hammer, Loader2 } from 'lucide-react';
+import { MessageSquare, X, Send, Hammer, Loader2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -15,8 +15,10 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [streamingMessage, setStreamingMessage] = useState('');
-  const scrollAreaViewportRef = useRef<HTMLDivElement>(null);
-  // Load existing history on mount to persist across page navigations
+  const [showScrollButton, setShowScrollButton] = useState(false);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const lastMessageRef = useRef<HTMLDivElement>(null);
+  // Load existing history on mount
   useEffect(() => {
     const loadHistory = async () => {
       try {
@@ -30,15 +32,31 @@ export function ChatWidget() {
     };
     loadHistory();
   }, []);
-  // Handle auto-scroll to bottom
-  useEffect(() => {
-    if (scrollAreaViewportRef.current) {
-      const scrollContainer = scrollAreaViewportRef.current.querySelector('[data-radix-scroll-area-viewport]');
-      if (scrollContainer) {
-        scrollContainer.scrollTop = scrollContainer.scrollHeight;
+  const scrollToBottom = useCallback((behavior: ScrollBehavior = 'smooth') => {
+    if (scrollAreaRef.current) {
+      const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
+      if (viewport) {
+        viewport.scrollTo({
+          top: viewport.scrollHeight,
+          behavior
+        });
       }
     }
-  }, [messages, isLoading, streamingMessage, isOpen]);
+  }, []);
+  // Optimized auto-scroll with requestAnimationFrame for DOM synchronization
+  useEffect(() => {
+    if (isOpen) {
+      const rafId = requestAnimationFrame(() => {
+        scrollToBottom(isLoading || streamingMessage ? 'smooth' : 'auto');
+      });
+      return () => cancelAnimationFrame(rafId);
+    }
+  }, [messages, streamingMessage, isLoading, isOpen, scrollToBottom]);
+  const handleScroll = (event: React.UIEvent<HTMLDivElement>) => {
+    const target = event.currentTarget;
+    const isAtBottom = target.scrollHeight - target.scrollTop <= target.clientHeight + 100;
+    setShowScrollButton(!isAtBottom);
+  };
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
     const userMessage: Message = {
@@ -85,10 +103,10 @@ export function ChatWidget() {
             initial={{ opacity: 0, y: 20, scale: 0.9, transformOrigin: 'bottom right' }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="mb-4 w-[90vw] sm:w-[400px] h-[550px] glass-panel bg-black/80 backdrop-blur-2xl rounded-3xl border-white/10 shadow-2xl flex flex-col overflow-hidden"
+            className="mb-4 w-[90vw] sm:w-[400px] h-[600px] glass-panel bg-black/80 backdrop-blur-2xl rounded-3xl border-white/10 shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="p-4 border-b border-white/10 bg-white/5 flex items-center justify-between">
+            <div className="p-4 border-b border-white/10 bg-white/5 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-sand/20 flex items-center justify-center border border-sand/30">
                   <Hammer className="h-5 w-5 text-sand" />
@@ -108,33 +126,65 @@ export function ChatWidget() {
               </Button>
             </div>
             {/* Chat Area */}
-            <ScrollArea className="flex-1 p-4" ref={scrollAreaViewportRef}>
-              <div className="space-y-4 pb-4">
-                {messages.length === 0 && !isLoading && (
-                  <div className="text-center py-10 px-6">
-                    <p className="text-white/40 text-sm italic">
-                      "Welcome! I am your ASB Virtual Architect. How can I assist you with your construction journey in Mauritius today?"
-                    </p>
-                  </div>
+            <div className="flex-1 relative overflow-hidden">
+              <ScrollArea 
+                className="h-full p-4" 
+                ref={scrollAreaRef}
+                onScrollCapture={handleScroll}
+              >
+                <div className="space-y-4 pb-6">
+                  {messages.length === 0 && !isLoading && (
+                    <motion.div 
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="text-center py-10 px-6"
+                    >
+                      <p className="text-white/40 text-sm italic">
+                        "Welcome! I am your ASB Virtual Architect. How can I assist you with your construction journey in Mauritius today?"
+                      </p>
+                    </motion.div>
+                  )}
+                  {messages.map((msg) => (
+                    <MessageBubble key={msg.id} role={msg.role} content={msg.content} />
+                  ))}
+                  <AnimatePresence mode="popLayout">
+                    {streamingMessage && (
+                      <MessageBubble key="streaming" role="assistant" content={streamingMessage} />
+                    )}
+                    {isLoading && !streamingMessage && (
+                      <motion.div
+                        key="loader"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        className="flex justify-start mb-4"
+                      >
+                        <div className="glass-panel bg-white/10 px-4 py-3 rounded-2xl rounded-tl-none border-white/10">
+                          <Loader2 className="h-4 w-4 text-sand animate-spin" />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  <div ref={lastMessageRef} className="h-px w-full" />
+                </div>
+              </ScrollArea>
+              {/* Scroll to bottom affordance */}
+              <AnimatePresence>
+                {showScrollButton && (
+                  <motion.button
+                    initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.8, y: 10 }}
+                    onClick={() => scrollToBottom()}
+                    className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-sand text-charcoal p-2 rounded-full shadow-lg z-10 hover:scale-110 transition-transform"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </motion.button>
                 )}
-                {messages.map((msg) => (
-                  <MessageBubble key={msg.id} role={msg.role} content={msg.content} />
-                ))}
-                {/* Streaming Response Placeholder */}
-                {streamingMessage && (
-                  <MessageBubble role="assistant" content={streamingMessage} />
-                )}
-                {isLoading && !streamingMessage && (
-                  <div className="flex justify-start mb-4">
-                    <div className="glass-panel bg-white/10 px-4 py-3 rounded-2xl rounded-tl-none border-white/10">
-                      <Loader2 className="h-4 w-4 text-sand animate-spin" />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </ScrollArea>
-            {/* Input Area - Refined Padding & Removed Disclaimer */}
-            <div className="p-5 border-t border-white/10 bg-black/40">
+              </AnimatePresence>
+            </div>
+            {/* Input Area */}
+            <div className="p-5 border-t border-white/10 bg-black/40 shrink-0">
               <form
                 onSubmit={(e) => { e.preventDefault(); handleSend(); }}
                 className="flex items-center gap-2"
@@ -142,7 +192,7 @@ export function ChatWidget() {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about our services or projects..."
+                  placeholder="Ask about our services..."
                   className="bg-white/5 border-white/10 text-white placeholder:text-white/30 rounded-xl focus-visible:ring-sand h-11"
                   disabled={isLoading}
                 />
@@ -150,7 +200,7 @@ export function ChatWidget() {
                   type="submit"
                   size="icon"
                   disabled={!input.trim() || isLoading}
-                  className="bg-sand hover:bg-sand/90 text-charcoal rounded-xl shrink-0 h-11 w-11"
+                  className="bg-sand hover:bg-sand/90 text-charcoal rounded-xl shrink-0 h-11 w-11 transition-all"
                 >
                   <Send className="h-4 w-4" />
                 </Button>
@@ -162,7 +212,7 @@ export function ChatWidget() {
       <Button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "h-16 w-16 rounded-full shadow-2xl transition-all duration-300 group z-50",
+          "h-16 w-16 rounded-full shadow-2xl transition-all duration-500 group z-50",
           isOpen ? "bg-white text-charcoal rotate-90" : "bg-sand text-charcoal hover:scale-110 shadow-glow"
         )}
       >
