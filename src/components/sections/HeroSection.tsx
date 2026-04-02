@@ -39,10 +39,10 @@ export function HeroSection() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild size="lg" className="bg-sand hover:bg-sand/90 text-charcoal font-bold px-8 py-7 h-auto text-lg rounded-2xl group transition-all duration-300">
-                <a href="/#contact">
+                <Link to="/contact">
                   Request a Quote
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 px-8 py-7 h-auto text-lg rounded-2xl backdrop-blur-sm transition-all duration-300">
                 <Link to="/projects">

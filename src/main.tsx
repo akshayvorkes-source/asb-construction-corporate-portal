@@ -15,6 +15,7 @@ import { HomePage } from '@/pages/HomePage'
 import { AboutPage } from '@/pages/AboutPage'
 import { ServicesPage } from '@/pages/ServicesPage'
 import { ProjectsPage } from '@/pages/ProjectsPage'
+import { ContactPage } from '@/pages/ContactPage'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
   {
@@ -35,6 +36,11 @@ const router = createBrowserRouter([
   {
     path: "/projects",
     element: <ProjectsPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/contact",
+    element: <ContactPage />,
     errorElement: <RouteErrorBoundary />,
   },
 ]);

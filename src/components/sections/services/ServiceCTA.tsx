@@ -26,10 +26,10 @@ export function ServiceCTA() {
           </p>
           <div className="pt-8">
             <Button asChild size="lg" className="bg-sand hover:bg-sand/90 text-charcoal font-bold px-12 py-8 h-auto text-xl rounded-2xl group transition-all duration-300">
-              <a href="/#contact">
+              <Link to="/contact">
                 Get a Free Quote
                 <ArrowRight className="ml-2 h-6 w-6 transition-transform group-hover:translate-x-2" />
-              </a>
+              </Link>
             </Button>
           </div>
         </div>

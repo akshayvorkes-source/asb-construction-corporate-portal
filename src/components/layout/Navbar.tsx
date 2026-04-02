@@ -13,7 +13,7 @@ export function Navbar() {
     { name: 'About', href: '/about', isHash: false },
     { name: 'Projects', href: '/projects', isHash: false },
     { name: 'Services', href: '/services', isHash: false },
-    { name: 'Contact', href: '/#contact', isHash: true },
+    { name: 'Contact', href: '/contact', isHash: false },
   ];
   // Handle scroll effect for navbar styling
   useEffect(() => {
@@ -24,7 +24,8 @@ export function Navbar() {
   const closeMenu = useCallback(() => setIsOpen(false), []);
   const isActive = (link: typeof navLinks[0]) => {
     const { pathname, hash } = location;
-    if (link.isHash) {
+    if (link.isHash || link.name === 'Contact') {
+      if (link.href === '/contact' && pathname === '/contact') return true;
       return hash === '#contact' || (pathname === '/' && hash === '#contact');
     }
     if (link.href === '/' && pathname === '/' && !hash) return true;
@@ -86,8 +87,8 @@ export function Navbar() {
           </div>
           {/* CTA */}
           <div className="hidden md:flex items-center justify-end">
-            <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold rounded-full px-6 h-9 text-xs transition-transform active:scale-95 shadow-glow">
-              <a href="/#contact">Request Quote</a>
+            <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold rounded-full px-6 h-9 text-xs transition-all active:scale-95 shadow-glow">
+              <Link to="/contact">Request Quote</Link>
             </Button>
           </div>
           {/* Mobile Toggle */}
@@ -142,8 +143,8 @@ export function Navbar() {
                   </React.Fragment>
                 ))}
                 <div className="pt-4">
-                  <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold w-full rounded-2xl py-7 text-lg shadow-glow">
-                    <a href="/#contact" onClick={closeMenu}>Request Quote</a>
+                  <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold w-full rounded-2xl py-7 text-lg shadow-glow transition-all active:scale-95">
+                    <Link to="/contact" onClick={closeMenu}>Request Quote</Link>
                   </Button>
                 </div>
               </div>
