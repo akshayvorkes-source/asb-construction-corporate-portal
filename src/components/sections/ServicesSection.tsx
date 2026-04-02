@@ -35,7 +35,7 @@ const services = [
 ];
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-black/20 py-24">
+    <section id="services" className="bg-muted/30 py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.span
@@ -51,7 +51,7 @@ export function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold mb-6 text-white"
+            className="text-4xl md:text-5xl font-bold mb-6 text-foreground"
           >
             Comprehensive Solutions for Every Build
           </motion.h2>
@@ -60,7 +60,7 @@ export function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-white/60 text-lg"
+            className="text-muted-foreground text-lg"
           >
             We offer an end-to-end suite of services designed to take the stress out of construction while delivering superior results.
           </motion.p>
@@ -73,13 +73,13 @@ export function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="glass-panel p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group border-white/5 hover:border-white/20"
+              className="glass-panel p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 group"
             >
               <div className="w-14 h-14 bg-sand/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-sand transition-colors">
                 <service.icon className="h-7 w-7 text-sand group-hover:text-charcoal transition-colors" />
               </div>
-              <h3 className="text-xl font-bold mb-4 text-white group-hover:text-sand transition-colors">{service.title}</h3>
-              <p className="text-white/60 leading-relaxed group-hover:text-white/80 transition-colors">
+              <h3 className="text-xl font-bold mb-4 text-foreground">{service.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 {service.description}
               </p>
             </motion.div>

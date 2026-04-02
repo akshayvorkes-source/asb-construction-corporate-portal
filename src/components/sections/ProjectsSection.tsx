@@ -1,8 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 const projects = [
   {
     title: 'Emerald Bay Residences',
@@ -50,10 +48,8 @@ export function ProjectsSection() {
           <h2 className="text-4xl md:text-5xl font-bold text-foreground">Our Latest Architectural Achievements</h2>
         </div>
         <div className="flex gap-4">
-          <Button asChild variant="outline" className="rounded-full px-6 border-white/10 hover:bg-white/5">
-            <Link to="/projects">All Projects</Link>
-          </Button>
-          <Button variant="outline" className="rounded-full px-6 border-white/10 hover:bg-white/5 hidden sm:inline-flex">Residential</Button>
+          <button className="px-6 py-2 rounded-full border border-border hover:bg-muted transition-colors text-sm font-medium">All Projects</button>
+          <button className="px-6 py-2 rounded-full border border-border hover:bg-muted transition-colors text-sm font-medium">Residential</button>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
