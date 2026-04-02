@@ -9,22 +9,21 @@ export function Navbar() {
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
     { name: 'Projects', href: '#projects' },
-    { name: 'Testimonials', href: '#testimonials' },
     { name: 'Contact', href: '#contact' },
   ];
   return (
     <nav className="fixed top-0 w-full z-50 py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel px-6 py-3 rounded-full flex items-center justify-between">
-          {/* Logo - Left aligned */}
-          <div className="flex items-center gap-2 flex-1">
+        <div className="glass-panel px-6 py-3 rounded-full grid grid-cols-2 md:grid-cols-3 items-center">
+          {/* Logo - Start */}
+          <div className="flex items-center gap-2 justify-start">
             <Hammer className="h-6 w-6 text-sand" />
             <span className="text-lg font-bold tracking-tight text-white whitespace-nowrap">
               ASB <span className="text-sand">CONSTRUCTION</span>
             </span>
           </div>
-          {/* Nav Links - Perfectly Centered */}
-          <div className="hidden md:flex items-center justify-center space-x-8 flex-auto">
+          {/* Nav Links - Center (Hidden on mobile) */}
+          <div className="hidden md:flex items-center justify-center space-x-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -35,14 +34,14 @@ export function Navbar() {
               </a>
             ))}
           </div>
-          {/* CTA - Right aligned */}
-          <div className="hidden md:flex items-center justify-end flex-1">
+          {/* CTA - End */}
+          <div className="hidden md:flex items-center justify-end">
             <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold rounded-full px-6 h-9 text-xs">
-              <a href="#contact">Get a Quote</a>
+              <a href="#contact">Request Quote</a>
             </Button>
           </div>
           {/* Mobile Toggle */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center justify-end">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-white p-2 focus:outline-none"
@@ -67,7 +66,7 @@ export function Navbar() {
               </a>
             ))}
             <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold w-full rounded-xl py-6">
-              <a href="#contact" onClick={() => setIsOpen(false)}>Get a Quote</a>
+              <a href="#contact" onClick={() => setIsOpen(false)}>Request Quote</a>
             </Button>
           </div>
         </div>

@@ -5,14 +5,14 @@ import { Button } from '@/components/ui/button';
 export function HeroSection() {
   return (
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-charcoal">
-      {/* Background Image with Overlay */}
+      {/* Background Image with Darker Overlay for better contrast */}
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=2000"
           alt="Premium Construction"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-black/75" />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-20">
         <div className="max-w-3xl">
@@ -20,20 +20,20 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="glass-panel p-8 md:p-12 rounded-[2.5rem] bg-black/30 backdrop-blur-xl border-white/5 shadow-2xl"
+            className="glass-panel p-8 md:p-12 rounded-[2.5rem] bg-black/40 backdrop-blur-2xl border-white/10 shadow-2xl"
           >
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="inline-block px-4 py-1.5 rounded-full bg-sand/20 text-sand text-xs font-bold uppercase tracking-widest mb-6"
+              className="inline-block px-4 py-1.5 rounded-full bg-sand/20 text-sand text-[10px] md:text-xs font-bold uppercase tracking-widest mb-6"
             >
               Mauritius #1 Premium Builder
             </motion.span>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
               Building the <span className="text-sand">Future</span> of the Island
             </h1>
-            <p className="text-lg md:text-xl text-white/70 mb-10 leading-relaxed max-w-2xl">
+            <p className="text-base md:text-xl text-white/80 mb-10 leading-relaxed max-w-2xl font-medium">
               From luxurious beach villas to modern commercial hubs, we blend precision engineering with architectural elegance.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -49,21 +49,20 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
-      {/* Stats overlay */}
       <div className="absolute bottom-12 left-0 w-full hidden lg:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex gap-16 text-white border-l border-sand/40 pl-10">
+          <div className="flex gap-16 text-white border-l border-sand/60 pl-10">
             <div>
               <p className="text-4xl font-bold text-sand">15+</p>
-              <p className="text-sm text-white/50 font-medium">Years Excellence</p>
+              <p className="text-sm text-white/60 font-semibold">Years Excellence</p>
             </div>
             <div>
               <p className="text-4xl font-bold text-sand">250+</p>
-              <p className="text-sm text-white/50 font-medium">Projects Built</p>
+              <p className="text-sm text-white/60 font-semibold">Projects Built</p>
             </div>
             <div>
               <p className="text-4xl font-bold text-sand">100%</p>
-              <p className="text-sm text-white/50 font-medium">Quality Promise</p>
+              <p className="text-sm text-white/60 font-semibold">Quality Promise</p>
             </div>
           </div>
         </div>

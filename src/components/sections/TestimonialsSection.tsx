@@ -23,11 +23,11 @@ const testimonials = [
 ];
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="bg-muted/30 py-24">
+    <section id="testimonials" className="bg-black/40 backdrop-blur-sm py-24 border-y border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <span className="text-sand font-bold tracking-widest uppercase text-sm block mb-4">Reviews</span>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground">Trusted by Mauritius Leading Minds</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white">Trusted by Leaders</h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((t, index) => (
@@ -37,18 +37,18 @@ export function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="glass-panel p-8 rounded-3xl relative"
+              className="glass-panel p-8 rounded-3xl relative border-white/10 bg-white/5"
             >
-              <Quote className="absolute top-6 right-8 h-10 w-10 text-sand/10" />
+              <Quote className="absolute top-6 right-8 h-10 w-10 text-sand/5" />
               <div className="flex gap-1 mb-6">
                 {[...Array(t.stars)].map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-sand text-sand" />
                 ))}
               </div>
-              <p className="text-foreground/80 mb-8 italic leading-relaxed">"{t.text}"</p>
+              <p className="text-white/80 mb-8 italic leading-relaxed font-medium">"{t.text}"</p>
               <div>
-                <h4 className="font-bold text-foreground">{t.name}</h4>
-                <p className="text-muted-foreground text-sm">{t.role}</p>
+                <h4 className="font-bold text-white">{t.name}</h4>
+                <p className="text-sand/80 text-sm font-medium">{t.role}</p>
               </div>
             </motion.div>
           ))}
