@@ -1,5 +1,6 @@
 import React from 'react';
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin, Hammer } from 'lucide-react';
+import { Link } from 'react-router-dom';
 export function Footer() {
   return (
     <footer className="bg-charcoal text-white pt-16 pb-8">
@@ -28,10 +29,10 @@ export function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-4 text-sm text-gray-400">
-              <li><a href="#home" className="hover:text-sand transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-sand transition-colors">About Us</a></li>
-              <li><a href="#services" className="hover:text-sand transition-colors">Our Services</a></li>
-              <li><a href="#projects" className="hover:text-sand transition-colors">Featured Projects</a></li>
+              <li><Link to="/" className="hover:text-sand transition-colors">Home</Link></li>
+              <li><Link to="/about" className="hover:text-sand transition-colors">About Us</Link></li>
+              <li><a href="/#services" className="hover:text-sand transition-colors">Our Services</a></li>
+              <li><Link to="/projects" className="hover:text-sand transition-colors">Featured Projects</Link></li>
             </ul>
           </div>
           <div>

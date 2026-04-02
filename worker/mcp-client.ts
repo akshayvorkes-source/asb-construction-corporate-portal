@@ -4,10 +4,6 @@ interface MCPServerConfig {
   name: string;
   sseUrl: string;
 }
-/**
- * MCP Servers list - extensible for future production servers.
- * Note: These imports depend on the environment's resolution of ES modules in the worker.
- */
 const MCP_SERVERS: MCPServerConfig[] = [];
 export class MCPManager {
   private clients: Map<string, Client> = new Map();
@@ -24,7 +20,10 @@ export class MCPManager {
         }, {
           capabilities: {}
         });
-        await client.connect(transport);
+        await client.connect(transport).catch(err => {
+          console.error(`Failed to connect to MCP server ${serverConfig.name}:`, err);
+          throw err;
+        });
         this.clients.set(serverConfig.name, client);
         const toolsResult = await client.listTools();
         if (toolsResult?.tools) {
@@ -33,7 +32,7 @@ export class MCPManager {
           }
         }
       } catch (error) {
-        console.error(`MCP ${serverConfig.name} connection failed:`, error);
+        console.error(`MCP ${serverConfig.name} initialization failed:`, error);
       }
     }
     this.initialized = true;
@@ -57,7 +56,7 @@ export class MCPManager {
           }
         }
       } catch (e) {
-        console.warn(`Failed to list tools for ${serverName}`);
+        console.warn(`Failed to list tools for ${serverName}:`, e);
       }
     }
     return allTools;
@@ -79,7 +78,8 @@ export class MCPManager {
       }
       return 'No readable text content in tool result';
     } catch (error) {
-      throw new Error(`MCP Execution failed: ${error instanceof Error ? error.message : String(error)}`);
+      const msg = error instanceof Error ? error.message : String(error);
+      throw new Error(`MCP Execution failed for ${toolName}: ${msg}`);
     }
   }
 }
