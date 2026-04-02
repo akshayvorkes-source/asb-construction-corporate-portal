@@ -1,6 +1,6 @@
 # Cloudflare AI Chat App Template
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/akshayvorkes-source/asb-construction-corporate-portal)
 
 A production-ready full-stack AI chat application built with Cloudflare Workers, featuring persistent multi-session conversations, streaming responses, tool calling, and model switching. Powered by Cloudflare AI Gateway for seamless integration with leading AI models like Gemini.
 
@@ -115,7 +115,7 @@ Configure secrets:
 
 Custom domain & assets served automatically.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/akshayvorkes-source/asb-construction-corporate-portal)
 
 ## 🤝 Contributing
 
