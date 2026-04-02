@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Hammer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -104,8 +105,14 @@ export function Navbar() {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
-          <div className="md:hidden absolute top-full left-4 right-4 mt-4">
-            <div className="glass-panel rounded-3xl p-6 space-y-4 animate-scale-in bg-black/90 backdrop-blur-3xl border-white/10 shadow-2xl">
+          <motion.div 
+            className="md:hidden absolute top-full left-4 right-4 mt-4"
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            transition={{ type: 'spring', damping: 25, stiffness: 500 }}
+          >
+            <div className="glass-panel rounded-3xl p-6 space-y-4 bg-black/90 backdrop-blur-3xl border-white/10 shadow-2xl">
               <div className="flex flex-col space-y-2">
                 {navLinks.map((link) => (
                   <React.Fragment key={link.name}>
@@ -141,7 +148,7 @@ export function Navbar() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </nav>
