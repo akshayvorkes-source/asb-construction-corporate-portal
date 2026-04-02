@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Hammer } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
 export function ServiceCTA() {
   return (
     <section className="section-container">
@@ -27,10 +26,10 @@ export function ServiceCTA() {
           </p>
           <div className="pt-8">
             <Button asChild size="lg" className="bg-sand hover:bg-sand/90 text-charcoal font-bold px-12 py-8 h-auto text-xl rounded-2xl group transition-all duration-300">
-              <Link to="/contact">
+              <a href="/#contact">
                 Get a Free Quote
                 <ArrowRight className="ml-2 h-6 w-6 transition-transform group-hover:translate-x-2" />
-              </Link>
+              </a>
             </Button>
           </div>
         </div>

@@ -13,6 +13,7 @@ import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
 import '@/index.css'
 import { HomePage } from '@/pages/HomePage'
 import { AboutPage } from '@/pages/AboutPage'
+import { ServicesPage } from '@/pages/ServicesPage'
 import { ProjectsPage } from '@/pages/ProjectsPage'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
@@ -24,6 +25,11 @@ const router = createBrowserRouter([
   {
     path: "/about",
     element: <AboutPage />,
+    errorElement: <RouteErrorBoundary />,
+  },
+  {
+    path: "/services",
+    element: <ServicesPage />,
     errorElement: <RouteErrorBoundary />,
   },
   {

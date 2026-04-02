@@ -10,13 +10,14 @@ export function Navbar() {
     { name: 'Home', href: '/', isHash: false },
     { name: 'About', href: '/about', isHash: false },
     { name: 'Projects', href: '/projects', isHash: false },
-    { name: 'Services', href: '/#services', isHash: true },
+    { name: 'Services', href: '/services', isHash: false },
     { name: 'Contact', href: '/#contact', isHash: true },
   ];
   const isActive = (href: string) => {
     if (href === '/' && location.pathname === '/') return true;
     if (href === '/about' && location.pathname === '/about') return true;
     if (href === '/projects' && location.pathname === '/projects') return true;
+    if (href === '/services' && location.pathname === '/services') return true;
     return false;
   };
   return (
