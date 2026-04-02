@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { ServicesHero } from '@/components/sections/services/ServicesHero';
 import { ServiceFeatureBlock } from '@/components/sections/services/ServiceFeatureBlock';
 import { ServiceCTA } from '@/components/sections/services/ServiceCTA';
+import { ChatWidget } from '@/components/ai/ChatWidget';
 import { Building2, Home, PaintBucket, HardHat } from 'lucide-react';
 export function ServicesPage() {
   useEffect(() => {
@@ -15,7 +16,7 @@ export function ServicesPage() {
       <Navbar />
       <main className="pt-20">
         <ServicesHero />
-        <ServiceFeatureBlock 
+        <ServiceFeatureBlock
           icon={Home}
           title="Residential Construction"
           description="We specialize in creating bespoke luxury residences that blend Mauritian charm with contemporary architecture. From beachfront villas to hillside estates, our homes are built to endure and inspire."
@@ -27,7 +28,7 @@ export function ServicesPage() {
           ]}
           image="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1000"
         />
-        <ServiceFeatureBlock 
+        <ServiceFeatureBlock
           icon={Building2}
           title="Commercial Development"
           description="ASB Construction delivers high-performance commercial spaces designed for the modern Mauritian economy. We focus on structural integrity, functional flow, and iconic aesthetic appeal."
@@ -40,7 +41,7 @@ export function ServicesPage() {
           image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1000"
           reversed
         />
-        <ServiceFeatureBlock 
+        <ServiceFeatureBlock
           icon={PaintBucket}
           title="Renovation & Restoration"
           description="Breathe new life into existing structures. We handle complex structural renovations and high-end interior fit-outs that significantly increase property value and functionality."
@@ -52,7 +53,7 @@ export function ServicesPage() {
           ]}
           image="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=1000"
         />
-        <ServiceFeatureBlock 
+        <ServiceFeatureBlock
           icon={HardHat}
           title="Project Management"
           description="Complete peace of mind for your investment. Our dedicated project managers oversee every detail, from initial planning permits to final handover, ensuring transparency and punctuality."
@@ -68,6 +69,7 @@ export function ServicesPage() {
         <ServiceCTA />
       </main>
       <Footer />
+      <ChatWidget />
       <Toaster richColors position="bottom-right" />
     </div>
   );
