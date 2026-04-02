@@ -15,7 +15,6 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [streamingMessage, setStreamingMessage] = useState('');
-  const scrollRef = useRef<HTMLDivElement>(null);
   const scrollAreaViewportRef = useRef<HTMLDivElement>(null);
   // Load existing history on mount to persist across page navigations
   useEffect(() => {
@@ -134,8 +133,8 @@ export function ChatWidget() {
                 )}
               </div>
             </ScrollArea>
-            {/* Input Area */}
-            <div className="p-4 border-t border-white/10 bg-black/40">
+            {/* Input Area - Refined Padding & Removed Disclaimer */}
+            <div className="p-5 border-t border-white/10 bg-black/40">
               <form
                 onSubmit={(e) => { e.preventDefault(); handleSend(); }}
                 className="flex items-center gap-2"
@@ -144,23 +143,18 @@ export function ChatWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about our services or projects..."
-                  className="bg-white/5 border-white/10 text-white placeholder:text-white/30 rounded-xl focus-visible:ring-sand"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/30 rounded-xl focus-visible:ring-sand h-11"
                   disabled={isLoading}
                 />
                 <Button
                   type="submit"
                   size="icon"
                   disabled={!input.trim() || isLoading}
-                  className="bg-sand hover:bg-sand/90 text-charcoal rounded-xl shrink-0"
+                  className="bg-sand hover:bg-sand/90 text-charcoal rounded-xl shrink-0 h-11 w-11"
                 >
                   <Send className="h-4 w-4" />
                 </Button>
               </form>
-              <div className="mt-3 space-y-1">
-                <p className="text-[9px] text-white/40 text-center leading-tight">
-                  Note: AI responses may vary. There is a limit on the number of requests that can be made to the AI servers across all user apps in a given time period.
-                </p>
-              </div>
             </div>
           </motion.div>
         )}
@@ -169,7 +163,7 @@ export function ChatWidget() {
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "h-16 w-16 rounded-full shadow-2xl transition-all duration-300 group z-50",
-          isOpen ? "bg-white text-charcoal rotate-90" : "bg-sand text-charcoal hover:scale-110"
+          isOpen ? "bg-white text-charcoal rotate-90" : "bg-sand text-charcoal hover:scale-110 shadow-glow"
         )}
       >
         {isOpen ? (
