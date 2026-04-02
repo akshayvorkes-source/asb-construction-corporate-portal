@@ -69,7 +69,7 @@ export function ProjectGallery() {
   const navigate = useNavigate();
   const handleInquiry = () => {
     setSelectedProject(null);
-    navigate('/#contact');
+    navigate('/contact');
   };
   return (
     <>
@@ -156,7 +156,7 @@ export function ProjectGallery() {
                   </div>
                 )}
                 <div className="pt-8 border-t border-white/10">
-                  <button 
+                  <button
                     onClick={handleInquiry}
                     className="w-full bg-sand hover:bg-sand/90 text-charcoal font-bold py-4 rounded-2xl transition-all"
                   >

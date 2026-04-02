@@ -8,7 +8,7 @@ export function ContactInfo() {
         <div className="rounded-[2rem] overflow-hidden border border-white/10 h-[300px] shadow-2xl relative grayscale hover:grayscale-0 transition-all duration-700">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14983.824248404245!2d57.75333!3d-20.18722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x217daa185966373b%3A0x6b864a757659550!2sBel%20Air%2C%20Mauritius!5e0!3m2!1sen!2smu!4v1713500000000!5m2!1sen!2smu"
-            className="w-full h-full border-0 pointer-events-none"
+            className="w-full h-full border-0"
             loading="lazy"
             title="ASB Construction HQ Map"
           />
