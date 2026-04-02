@@ -6,31 +6,31 @@ import { useLocation, Link } from 'react-router-dom';
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
-  const isHomePage = location.pathname === '/';
   const navLinks = [
     { name: 'Home', href: '/', isHash: false },
     { name: 'About', href: '/about', isHash: false },
+    { name: 'Projects', href: '/projects', isHash: false },
     { name: 'Services', href: '/#services', isHash: true },
-    { name: 'Projects', href: '/#projects', isHash: true },
     { name: 'Contact', href: '/#contact', isHash: true },
   ];
   const isActive = (href: string) => {
     if (href === '/' && location.pathname === '/') return true;
     if (href === '/about' && location.pathname === '/about') return true;
+    if (href === '/projects' && location.pathname === '/projects') return true;
     return false;
   };
   return (
     <nav className="fixed top-0 w-full z-50 py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="glass-panel px-6 py-3 rounded-full grid grid-cols-2 md:grid-cols-3 items-center">
-          {/* Logo - Start */}
+          {/* Logo */}
           <Link to="/" className="flex items-center gap-2 justify-start group">
             <Hammer className="h-6 w-6 text-sand group-hover:rotate-12 transition-transform" />
             <span className="text-lg font-bold tracking-tight text-white whitespace-nowrap">
               ASB <span className="text-sand">CONSTRUCTION</span>
             </span>
           </Link>
-          {/* Nav Links - Center */}
+          {/* Nav Links */}
           <div className="hidden md:flex items-center justify-center space-x-8">
             {navLinks.map((link) => (
               <React.Fragment key={link.name}>
@@ -58,7 +58,7 @@ export function Navbar() {
               </React.Fragment>
             ))}
           </div>
-          {/* CTA - End */}
+          {/* CTA */}
           <div className="hidden md:flex items-center justify-end">
             <Button asChild className="bg-sand hover:bg-sand/90 text-charcoal font-bold rounded-full px-6 h-9 text-xs">
               <a href="/#contact">Request Quote</a>

@@ -4,6 +4,10 @@ interface MCPServerConfig {
   name: string;
   sseUrl: string;
 }
+/**
+ * MCP Servers list - extensible for future production servers.
+ * Note: These imports depend on the environment's resolution of ES modules in the worker.
+ */
 const MCP_SERVERS: MCPServerConfig[] = [];
 export class MCPManager {
   private clients: Map<string, Client> = new Map();
@@ -52,7 +56,9 @@ export class MCPManager {
             });
           }
         }
-      } catch (e) { /* ignored */ }
+      } catch (e) {
+        console.warn(`Failed to list tools for ${serverName}`);
+      }
     }
     return allTools;
   }
@@ -64,13 +70,16 @@ export class MCPManager {
     if (!client) throw new Error(`Client ${serverName} missing`);
     try {
       const result = await client.callTool({ name: toolName, arguments: args });
-      if (result.isError) throw new Error('Tool error');
+      if (result.isError) throw new Error('Tool error returned from server');
       if (Array.isArray(result.content)) {
-        return result.content.filter((c: any) => c.type === 'text').map((c: any) => c.text).join('\n');
+        return result.content
+          .filter((c: any) => c.type === 'text')
+          .map((c: any) => c.text)
+          .join('\n');
       }
-      return 'No result';
+      return 'No readable text content in tool result';
     } catch (error) {
-      throw new Error(`Execution failed: ${error}`);
+      throw new Error(`MCP Execution failed: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 }

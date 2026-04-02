@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
+
 const milestones = [
   { year: '2010', title: 'The Beginning', desc: 'ASB Construction founded in Bel Air with a small, dedicated team.' },
   { year: '2014', title: 'Expansion', desc: 'Secured first major commercial contract in Port Louis.' },
@@ -45,7 +47,4 @@ export function ExperienceTimeline() {
       </div>
     </section>
   );
-}
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }

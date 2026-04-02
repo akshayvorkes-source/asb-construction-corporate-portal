@@ -4,7 +4,6 @@ import { Footer } from '@/components/layout/Footer';
 import { Toaster } from '@/components/ui/sonner';
 import { ProjectsHero } from '@/components/sections/projects/ProjectsHero';
 import { ProjectGallery } from '@/components/sections/projects/ProjectGallery';
-import { ChatWidget } from '@/components/ai/ChatWidget';
 export function ProjectsPage() {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -19,7 +18,6 @@ export function ProjectsPage() {
         </div>
       </main>
       <Footer />
-      <ChatWidget />
       <Toaster richColors position="bottom-right" />
     </div>
   );

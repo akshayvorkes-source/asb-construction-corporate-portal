@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, MapPin, Calendar, Layers } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink, X, MapPin, Calendar, Layers } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router-dom';
 const allProjects = [
   {
     id: 1,
@@ -66,11 +66,6 @@ const allProjects = [
 ];
 export function ProjectGallery() {
   const [selectedProject, setSelectedProject] = useState<typeof allProjects[0] | null>(null);
-  const navigate = useNavigate();
-  const handleInquiry = () => {
-    setSelectedProject(null);
-    navigate('/contact');
-  };
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[250px]">
@@ -109,24 +104,22 @@ export function ProjectGallery() {
         {selectedProject && (
           <DialogContent className="max-w-4xl bg-charcoal border-white/10 text-white rounded-3xl p-0 overflow-hidden outline-none">
             <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="relative aspect-square lg:aspect-auto h-full min-h-[300px]">
+              <div className="relative aspect-square lg:aspect-auto h-full">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="p-8 md:p-12 space-y-8 max-h-[80vh] overflow-y-auto">
+              <div className="p-8 md:p-12 space-y-8 max-h-[80vh] overflow-y-auto custom-scrollbar">
                 <div>
                   <div className="flex items-center gap-2 text-sand text-xs font-bold tracking-widest uppercase mb-4">
                     <Layers className="h-4 w-4" />
                     {selectedProject.category}
                   </div>
                   <DialogTitle className="text-4xl font-bold mb-4">{selectedProject.title}</DialogTitle>
-                  <DialogDescription asChild>
-                    <div className="text-white/60 text-lg leading-relaxed">
-                      {selectedProject.description || "Leading architectural excellence in the heart of Mauritius. This project defines modern luxury and sustainable engineering."}
-                    </div>
+                  <DialogDescription className="text-white/60 text-lg leading-relaxed">
+                    {selectedProject.description || "Leading architectural excellence in the heart of Mauritius. This project defines modern luxury and sustainable engineering."}
                   </DialogDescription>
                 </div>
                 <div className="grid grid-cols-2 gap-8">
@@ -156,10 +149,7 @@ export function ProjectGallery() {
                   </div>
                 )}
                 <div className="pt-8 border-t border-white/10">
-                  <button
-                    onClick={handleInquiry}
-                    className="w-full bg-sand hover:bg-sand/90 text-charcoal font-bold py-4 rounded-2xl transition-all"
-                  >
+                  <button className="w-full bg-sand hover:bg-sand/90 text-charcoal font-bold py-4 rounded-2xl transition-all">
                     Inquire About Similar Projects
                   </button>
                 </div>
